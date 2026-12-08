@@ -2,7 +2,12 @@ import React from "react";
 import { MapPin, CheckCircle2, Eye } from "lucide-react";
 
 function getInitials(name) {
-  return name.split(" ").slice(0, 2).map((n) => n[0]).join("").toUpperCase();
+  return name
+    .split(" ")
+    .slice(0, 2)
+    .map((n) => n[0])
+    .join("")
+    .toUpperCase();
 }
 
 export default function DonorCard({ donor, onRequest, onViewDetails, style }) {
@@ -26,8 +31,12 @@ export default function DonorCard({ donor, onRequest, onViewDetails, style }) {
       <div className="donor-card-top">
         <div className="donor-avatar">{getInitials(donor.name)}</div>
         <div className="donor-badges">
+          {/* for newly added donor */}
+          {donor.isNew && <span className="badge badge-new">New</span>}
           <span className="badge badge-blood">{donor.bloodGroup}</span>
-          <span className={`badge ${donor.available ? "badge-available" : "badge-unavailable"}`}>
+          <span
+            className={`badge ${donor.available ? "badge-available" : "badge-unavailable"}`}
+          >
             {donor.available ? "Available" : "Unavailable"}
           </span>
         </div>
@@ -53,7 +62,10 @@ export default function DonorCard({ donor, onRequest, onViewDetails, style }) {
           <button
             className="btn btn-primary btn-request"
             disabled={!donor.available}
-            onClick={(e) => { e.stopPropagation(); onRequest(donor.id); }}
+            onClick={(e) => {
+              e.stopPropagation();
+              onRequest(donor.id);
+            }}
             aria-label={`Request ${donor.name}`}
           >
             {donor.available ? "Request Donor" : "Unavailable"}
@@ -61,7 +73,10 @@ export default function DonorCard({ donor, onRequest, onViewDetails, style }) {
         )}
         <button
           className="btn-view-details"
-          onClick={(e) => { e.stopPropagation(); onViewDetails(donor); }}
+          onClick={(e) => {
+            e.stopPropagation();
+            onViewDetails(donor);
+          }}
           aria-label="View details"
           title="View profile"
         >
